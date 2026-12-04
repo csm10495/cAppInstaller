@@ -20,6 +20,7 @@ CHOCOLATEY_APPS = {
     'Audacity' : 'audacity',
     'Authy' : 'authy-desktop',
     'BGInfo' : 'bginfo',
+    'Clink' : 'clink-maintained',
     'CPU-Z' : 'cpu-z',
     'CrystalDiskInfo' : 'crystaldiskinfo',
     'CrystalDiskMark' : 'crystaldiskmark',
