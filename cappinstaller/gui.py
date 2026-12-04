@@ -22,7 +22,11 @@ class cAppInstaller:
     This object will create/start/run the Window for cAppInstaller
     '''
     def __init__(self):
-        self.window = sg.Window('cAppInstaller', self._get_layout(), grab_anywhere=True, resizable=True)
+        self.window = sg.Window('cAppInstaller', self._get_layout(), grab_anywhere=True, resizable=True, finalize=True)
+
+        # Tk squeezes the last-packed row first when the window shrinks. Pack the actions row
+        # ahead of the main row so the buttons stay visible and the scrollable column shrinks instead.
+        self.window['actions'].ParentRowFrame.pack_configure(side='bottom', before=self.window['apps_column'].ParentRowFrame)
 
     def _get_layout(self) -> list:
         '''
@@ -37,11 +41,17 @@ class cAppInstaller:
                     [
                         [sg.Frame('Chocolatey Packages', cg1.get_list_of_list_of_checkboxes().tolist())],
                         [sg.Frame('Configurations', cg2.get_list_of_list_of_checkboxes().tolist(), expand_x=True)]
-                    ]
+                    ],
+                    key='apps_column',
+                    scrollable=True,
+                    expand_y=True,
+                    # Start at full content size; scrollbars only matter once the window is shrunk
+                    size_subsample_width=1,
+                    size_subsample_height=1,
                 ),
                 sg.Multiline(key='Output', disabled=True, expand_x=True, expand_y=True, autoscroll=True, size=(100, 1), background_color=sg.theme_background_color(), text_color='white')
             ],
-            [sg.Frame('Actions', [[sg.Button(button_text='Select All', key='select_all'), sg.Button(button_text='Install Selected', key='install_selected')]], expand_x=True)]
+            [sg.Frame('Actions', [[sg.Button(button_text='Select All', key='select_all'), sg.Button(button_text='Install Selected', key='install_selected')]], key='actions', expand_x=True)]
         ]
 
     def select_all_checkboxes_action(self):
